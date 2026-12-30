@@ -1,0 +1,18 @@
+CMU Graphics Lab Motion Capture Database
+https://mocap.cs.cmu.edu/
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Please see the database website for its terms. CMU permits use in
+projects but prohibits the direct resale of the motion data, including
+converted data.
+
+MotionBuilder-friendly BVH conversion by Bruce Hahne.
+Excerpt from READMEFIRST v1.1, June 26, 2010, USAGE RIGHTS
+https://github.com/una-dinosauria/cmu-mocap/blob/master/READMEFIRST.txt
+
+CMU places no restrictions on the use of the original dataset, and I
+(Bruce) place no additional restrictions on the use of this particular
+BVH conversion.
+
+For the current terms of the original data, refer to CMU above.
