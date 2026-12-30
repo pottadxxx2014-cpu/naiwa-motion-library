@@ -1,60 +1,66 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>奶蛙动作库 · Naiwa Motion Library</title>
-  <meta name="description" content="74 段奶蛙 D.1 动画，一起对照真人动捕，逐帧观察短腿和圆肚子怎样发力。">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="motions.js"></script>
-  <script defer src="player.js"></script>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奶蛙动作库</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.show{width:min(94%,1000px);margin:auto;padding:40px 0 0}
+.show .bar{height:auto;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.show h1{font-size:clamp(26px,4vw,37px);letter-spacing:.015em}
+.show .brand{justify-content:start;gap:18px}
+.show p{font-size:15px;color:#4b6467;margin-top:3px}
+.show nav a{background:#14333b;color:white;border:0;padding:10px 20px;display:block;font-size:15px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+figure{min-width:0;margin:0;overflow:hidden;border-radius:14px}
+figure video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#748a96;border-radius:14px}
+figure:first-child{grid-column:1/-1}
+figure:first-child video{aspect-ratio:1280/630}
+figure:first-child figcaption{display:none}
+figcaption{font-size:17px;font-weight:640;text-align:center;margin:10px 0 12px}
+.show footer a{font-size:14px}
+.show footer{margin-top:12px;flex-wrap:wrap}
+@media(max-width:660px){.show{padding-top:23px}.gallery{gap:12px}.show .bar{margin-bottom:16px}.show .brand{gap:12px}.show nav a{font-size:13px;padding:7px 11px}.show h1{font-size:24px}.show p{font-size:13px}figcaption{font-size:13px;margin:6px 0 0}.show footer{margin-top:20px}.face{display:none}}
+@media(max-width:440px){.show .bar{gap:6px}.show p{font-size:12px}.show nav a{font-size:12px}.gallery{grid-template-columns:1fr}figcaption{font-size:15px}.show footer{font-size:12px}}
+</style></head>
 <body>
-<header><div class="wrap bar">
-  <div class="brand"><span class="face" aria-hidden="true"><i></i></span><div><strong>奶蛙动作库</strong><span>NAIWA MOTION LIBRARY</span></div></div>
-  <nav><button id="info">关于作品</button><a href="https://github.com/pottadxxx2014-cpu/naiwa-motion-library">GitHub ↗</a></nav>
-</div></header>
-<div class="wrap">
-<main>
- <section class="stage">
-   <div class="head">
-     <div class="pre"><strong id="id"></strong><span id="group"></span></div>
-     <div class="headline"><h1 id="title"></h1><div class="sequence"><button id="back" aria-label="上一动作">←</button><button id="forward" aria-label="下一动作">→</button></div></div>
-   </div>
-   <div class="player">
-     <video id="view" muted playsinline preload="metadata" poster="media/poster.jpg" aria-label="左侧动捕人偶，右侧奶蛙"></video>
-     <p id="error" hidden>视频还没载入。请完整解压仓库，并保留 docs/media 文件夹。</p>
-     <div class="controls">
-       <input id="seek" type="range" min="1" max="2" aria-label="动作帧号">
-       <div class="row"><button id="start">▶ 播放</button><button id="prev" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
-       <output id="frame"></output><button id="loop" aria-pressed="true">单段循环</button>
-       <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
-       <button id="full" aria-label="视频全屏" title="视频全屏"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
-     </div>
-   </div>
-   <div id="beats" aria-label="点击跳到动作节点"></div>
-   <section class="note">
-     <div class="cap"><span id="kind"></span><span id="source"></span></div>
-     <h2 id="cue"></h2><p id="reason"></p>
-   </section>
- </section>
- <aside>
-   <div class="top"><h2>选择动作 <small id="matches">74</small></h2><button id="shuffle">换一个 ↝</button></div>
-   <input type="search" placeholder="搜索动作、编号或动捕来源" aria-label="搜索动作" id="query">
-   <div id="filters"></div>
-   <div id="items" role="navigation" aria-label="动作目录"></div>
- </aside>
-</main>
-<footer><span>奶蛙 D.1　·　74 段动作　/　15 组同屏</span><button id="credits">来源与非商业使用说明 ↗</button></footer>
+<div class="show">
+<div class="bar"><div class="brand"><span class="face" aria-hidden="true"><i></i></span><div><h1>奶蛙动作库</h1><p>这里有 74 个奶蛙动作。</p></div></div>
+<nav><a href="player.html">全部 74 个动作　→</a></nav></div>
+<div class="gallery">
+<figure><video poster="media/preview.jpg" preload="metadata" muted playsinline loop aria-label="真人动捕 × 奶蛙" src="media/preview.mp4" controls></video><figcaption>真人动捕 × 奶蛙</figcaption></figure>
+<figure><video poster="media/orbit.jpg" preload="metadata" muted playsinline loop aria-label="360° 看奶蛙" src="media/orbit.mp4" controls></video><figcaption>360° 看奶蛙</figcaption></figure>
+<figure><video poster="media/run.jpg" preload="metadata" muted playsinline loop aria-label="快跑、上楼梯、跳下矮台" src="media/run.mp4" controls></video><figcaption>快跑、上楼梯、跳下矮台</figcaption></figure>
+<figure><video poster="media/snack.jpg" preload="metadata" muted playsinline loop aria-label="喝水、啃玉米、笑出声" src="media/snack.mp4" controls></video><figcaption>喝水、啃玉米、笑出声</figcaption></figure>
+<figure><video poster="media/play.jpg" preload="metadata" muted playsinline loop aria-label="挥剑、射箭、下坡翻滚" src="media/play.mp4" controls></video><figcaption>挥剑、射箭、下坡翻滚</figcaption></figure>
 </div>
-<dialog id="about"><form method="dialog"><button>关闭 ×</button></form>
-<h2>从真人步幅到奶蛙的短腿</h2>
-<p>左边的人偶由真人动捕数据驱动。右边的角色在 Blender 中按圆腹、短腿、四指重新调整了运动幅度与接触点。两边按照迈步、抓握、落地等关键时刻对齐。</p>
-<p>42 段同类动捕、5 段双人动捕、2 段分段动捕、25 段局部参考。局部参考只比较标出的动作阶段。曲线给出各自的动作变化，编号对应仓库中的逐段来源目录。</p>
-<h3>回看方法</h3><p>输入 B9 可查跨沟。点时间轴下的节点停到对应姿势。空格播放或暂停，← 和 → 逐帧移动。关闭单段循环可以顺序连播。切换动作时，地址末尾的编号会跟着变。</p>
-<h3>署名与使用范围</h3>
-<p>这是非官方的非商业学习作品。D.1 改编自 lanlanyangyang 的<a href="https://github.com/lanlanyangyang222/NaiwaFrog_3D_OpenSource">奶蛙第九版</a>，调整了造型、骨架、关节补形与动作。真人数据来自 CMU Graphics Lab（BVH 转换 Bruce Hahne）和 © 2022 Bandai Namco Research Inc.，经重采样、对齐和改编。</p>
-<p>原模型作者可授权部分及万代数据适用 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。原形象等第三方权利仍属相关权利人。<a href="https://github.com/pottadxxx2014-cpu/naiwa-motion-library/blob/main/CREDITS.md">查看完整署名</a></p></dialog>
+<footer><a href="player.html">真人动捕与奶蛙逐帧对照 →</a><a href="../CREDITS.md">非商业二创 · 署名与来源</a></footer>
+</div>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const movies=Array.from(document.querySelectorAll('video'));
+if(!reduced){
+ const io=new IntersectionObserver(event=>{
+   for(const {target,isIntersecting,intersectionRatio} of event){
+     if(isIntersecting&&intersectionRatio>.12){
+       if(!target.manual)target.play().catch(()=>{target.controls=true});
+     }else{target.autoPaused=true;target.pause()}
+   }
+ },{threshold:[0,.13]});
+ for(const v of movies){
+   v.controls=false;v.muted=true;v.autoplay=true;
+   v.addEventListener('click',()=>{if(v.controls)return;v.manual=!v.paused;if(v.paused)v.play();else v.pause()});
+   v.addEventListener('dblclick',()=>v.requestFullscreen?.());
+   v.addEventListener('focus',()=>{if(v.matches(':focus-visible'))v.controls=true});
+   v.addEventListener('blur',()=>v.controls=false);
+   v.addEventListener('play',()=>{v.manual=false;v.autoPaused=false});
+   v.addEventListener('pause',()=>{if(!v.autoPaused)v.manual=true});
+   v.tabIndex=0;
+   v.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();v.paused?v.play():v.pause()}});
+   io.observe(v)
+ }
+}
+</script>
 </body>
 </html>
